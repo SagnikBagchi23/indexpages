@@ -120,16 +120,16 @@ body {
 
 /* ── Simulation panel ── */
 .panel {
-  width: 256px; min-width: 256px;
+  width: 260px; min-width: 260px;
   background: var(--backgroundSurfaceZ1);
   border-right: 1px solid var(--borderPrimary);
-  padding: 24px 16px;
-  display: flex; flex-direction: column; gap: 20px;
+  padding: 24px 20px;
+  display: flex; flex-direction: column; gap: 24px;
   position: sticky; top: 0; height: 100vh; overflow-y: auto;
 }
 .panel-title { color: var(--contentTertiary); padding-bottom: 16px; border-bottom: 1px solid var(--borderPrimary); }
-.pgroup { display: flex; flex-direction: column; gap: 8px; }
-.pgroup-label { color: var(--contentTertiary); }
+.pgroup { display: flex; flex-direction: column; gap: 6px; }
+.pgroup-label { color: var(--contentTertiary); margin-bottom: 2px; }
 .pbtn {
   background: transparent;
   border: 1px solid var(--borderPrimary); border-radius: 8px;
@@ -137,33 +137,39 @@ body {
   color: var(--contentSecondary);
   cursor: pointer; text-align: left;
   display: flex; align-items: center; gap: 8px;
-  transition: all 0.12s ease; width: 100%;
+  transition: border-color 0.12s ease, color 0.12s ease, background 0.12s ease;
+  width: 100%;
 }
 .pbtn:hover { border-color: var(--contentAccent); color: var(--contentPrimary); }
 .pbtn.on {
-  border-color: var(--contentAccent);
-  background: var(--backgroundPositiveSubtle);
-  color: var(--contentOnPositiveSubtle);
+  border-color: var(--borderPrimary);
+  background: var(--backgroundSurfaceZ2);
+  color: var(--contentPrimary);
 }
 .pbtn .sdot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
 
 /* ── Main ── */
-.main { flex: 1; padding: 40px 48px; overflow-y: auto; }
-.main-h   { color: var(--contentPrimary); margin-bottom: 4px; }
-.main-sub { color: var(--contentSecondary); margin-bottom: 48px; }
+.main { flex: 1; padding: 40px 56px; overflow-y: auto; }
+.main-h   { color: var(--contentPrimary); margin-bottom: 6px; }
+.main-sub { color: var(--contentSecondary); margin-bottom: 40px; }
 
 /* ── Grid ── */
-.grid { display: flex; flex-direction: column; gap: 56px; }
-.iter { display: flex; flex-direction: column; gap: 14px; }
-.iter-label { display: flex; align-items: center; gap: 10px; }
+.grid { display: flex; flex-direction: column; gap: 64px; }
+.iter { display: flex; flex-direction: column; gap: 16px; }
+
+/* Iteration header: number badge + meta (name + desc) side by side */
+.iter-header { display: flex; align-items: flex-start; gap: 10px; }
 .iter-num {
   width: 22px; height: 22px; border-radius: 50%;
   border: 1px solid var(--borderPrimary);
+  background: var(--backgroundSurfaceZ2);
   color: var(--contentTertiary);
-  display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0; margin-top: 1px;
 }
-.iter-name { color: var(--contentTertiary); }
-.iter-desc { color: var(--contentDisabled); margin-left: 32px; margin-top: -6px; }
+.iter-meta { display: flex; flex-direction: column; gap: 4px; padding-top: 3px; }
+.iter-name { color: var(--contentSecondary); }
+.iter-desc { color: var(--contentDisabled); }
 
 /* ── Card shell ── */
 .phone { width: 360px; }
@@ -173,89 +179,93 @@ body {
   border-radius: 16px; overflow: hidden;
 }
 
-/* ── Shared pieces ── */
+/* ── Card eyebrow — separated from body with a border ── */
 .card-eyebrow {
-  padding: 14px 16px 0;
+  padding: 10px 16px;
   display: flex; align-items: center; gap: 6px;
+  border-bottom: 1px solid var(--borderPrimary);
 }
 .card-eyebrow .lbl { color: var(--contentSecondary); }
 .card-eyebrow .timing { color: var(--contentTertiary); margin-left: auto; }
 
+/* ── Price row ── */
 .price-row {
   display: flex; justify-content: space-between; align-items: flex-start;
   padding: 10px 16px 14px;
   border-top: 1px solid var(--borderPrimary);
 }
-.pg { display: flex; flex-direction: column; gap: 2px; }
+.pg { display: flex; flex-direction: column; gap: 4px; }
 .pg.r { align-items: flex-end; }
 .pg .lbl { color: var(--contentSecondary); }
 .pg .val { color: var(--contentPrimary); }
 
+/* ── Disclosure caret ── */
 .caret {
-  margin-left: auto; flex-shrink: 0;
-  color: var(--contentTertiary);
-  font-family: 'GrowwSans', sans-serif; font-size: 16px; line-height: 1;
+  flex-shrink: 0;
+  color: var(--contentSecondary);
+  font-family: 'GrowwSans', sans-serif; font-size: 18px; line-height: 1;
 }
+.caret--push { margin-left: auto; }
 
 /* ════════════════════════════════════════
    V1 — Sentiment Hero, Delta inline
 ════════════════════════════════════════ */
 .v1 .sentiment-wrap {
-  padding: 10px 16px 0;
+  padding: 14px 16px 0;
 }
 .v1 .delta-row {
-  padding: 6px 16px 14px;
-  display: flex; align-items: center; gap: 6px;
+  padding: 6px 16px 16px;
+  display: flex; align-items: center; gap: 8px;
 }
 
 /* ════════════════════════════════════════
    V2 — Fullwidth tinted sentiment band
 ════════════════════════════════════════ */
 .v2 .sentiment-band {
-  padding: 14px 16px;
+  padding: 12px 16px;
   display: flex; align-items: center; justify-content: space-between;
   border-bottom: 1px solid var(--borderPrimary);
 }
-.v2 .delta-inline { display: flex; align-items: baseline; gap: 6px; }
+.v2 .delta-inline { display: flex; align-items: baseline; gap: 8px; }
 
 /* ════════════════════════════════════════
    V3 — Icon hero + stacked delta
 ════════════════════════════════════════ */
 .v3 .hero-row {
-  padding: 12px 16px 14px;
+  padding: 14px 16px 16px;
   display: flex; align-items: flex-start; gap: 14px;
 }
 .v3 .hero-icon {
-  width: 44px; height: 44px; border-radius: 12px;
+  width: 44px; height: 44px; border-radius: 10px;
   display: flex; align-items: center; justify-content: center; flex-shrink: 0;
 }
-.v3 .hero-body { display: flex; flex-direction: column; gap: 4px; }
-.v3 .delta-sub { display: flex; align-items: center; gap: 6px; }
+.v3 .hero-body { display: flex; flex-direction: column; gap: 6px; flex: 1; }
+.v3 .delta-sub { display: flex; align-items: center; gap: 8px; }
 
 /* ════════════════════════════════════════
    V4 — Number-first (delta as hero)
 ════════════════════════════════════════ */
 .v4 .number-hero {
-  padding: 10px 16px 14px;
-  display: flex; flex-direction: column; gap: 2px;
+  padding: 12px 16px 16px;
+  display: flex; flex-direction: column; gap: 8px;
 }
-.v4 .number-row { display: flex; align-items: baseline; gap: 8px; }
+.v4 .number-row { display: flex; align-items: baseline; gap: 6px; }
 .v4 .chip {
   display: inline-flex; align-items: center; gap: 5px;
-  padding: 3px 8px; border-radius: 999px; border: 1px solid; align-self: flex-start;
+  padding: 4px 10px; border-radius: 999px; border: 1px solid; align-self: flex-start;
 }
-.v4 .chip-dot { width: 5px; height: 5px; border-radius: 50%; }
+.v4 .chip-dot { width: 5px; height: 5px; border-radius: 50%; flex-shrink: 0; }
 
 /* ════════════════════════════════════════
    V5 — Two-column split
 ════════════════════════════════════════ */
 .v5 .split-body {
-  padding: 10px 16px 14px;
+  padding: 14px 16px 16px;
   display: flex; align-items: flex-start; justify-content: space-between; gap: 12px;
 }
-.v5 .split-left { display: flex; flex-direction: column; gap: 6px; }
+.v5 .split-left { display: flex; flex-direction: column; gap: 4px; }
 .v5 .split-right { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
-.v5 .caret-row { display: flex; align-items: center; gap: 4px; }
+.v5 .caret-row { display: flex; align-items: center; gap: 6px; }
 </style>
 </head>
 <body>
@@ -309,17 +319,19 @@ body {
 <!-- ════════════════ MAIN ════════════════ -->
 <main class="main">
   <div class="main-h heading-large">Opening Outlook Card</div>
-  <div class="main-sub body-small">5 design iterations · GIFT Nifty · Mint DS v0.19 dark</div>
+  <div class="main-sub body-base">5 design iterations · GIFT Nifty · Mint DS v0.19 dark</div>
 
   <div class="grid">
 
     <!-- ── V1: Sentiment Hero, Delta inline ── -->
     <div class="iter">
-      <div class="iter-label">
+      <div class="iter-header">
         <div class="iter-num heading-eyebrow">1</div>
-        <span class="iter-name heading-eyebrow">Sentiment Hero — delta inline below</span>
+        <div class="iter-meta">
+          <span class="iter-name heading-eyebrow">Sentiment Hero — delta inline below</span>
+          <span class="iter-desc body-small">Sentiment at display-small dominates. Delta pts + % sit directly below with a tap caret.</span>
+        </div>
       </div>
-      <div class="iter-desc body-small">Sentiment at display-small dominates. Delta pts + % sit directly below in a supporting row with caret.</div>
       <div class="phone">
         <div class="card v1">
           <div class="card-eyebrow">
@@ -333,7 +345,7 @@ body {
           <div class="delta-row">
             <span class="heading-small" id="p1pts"></span>
             <span class="body-base" id="p1pct" style="color:var(--contentSecondary)"></span>
-            <span class="caret">›</span>
+            <span class="caret caret--push">›</span>
           </div>
           <div class="price-row">
             <div class="pg">
@@ -351,11 +363,13 @@ body {
 
     <!-- ── V2: Tinted sentiment band ── -->
     <div class="iter">
-      <div class="iter-label">
+      <div class="iter-header">
         <div class="iter-num heading-eyebrow">2</div>
-        <span class="iter-name heading-eyebrow">Tinted Band — full-width sentiment + delta</span>
+        <div class="iter-meta">
+          <span class="iter-name heading-eyebrow">Tinted Band — full-width sentiment + delta</span>
+          <span class="iter-desc body-small">Sentiment and delta live inside one full-width tinted band. Strong signal, minimal height.</span>
+        </div>
       </div>
-      <div class="iter-desc body-small">Sentiment and delta live inside one full-width tinted band. Strong signal, minimal card height.</div>
       <div class="phone">
         <div class="card v2">
           <div class="card-eyebrow">
@@ -364,11 +378,11 @@ body {
             <span class="body-small timing" id="t2"></span>
           </div>
           <div class="sentiment-band" id="band2">
-            <div style="display:flex;flex-direction:column;gap:3px;">
+            <div style="display:flex;flex-direction:column;gap:4px;">
               <span class="heading-base" id="s2"></span>
               <div class="delta-inline">
                 <span class="heading-small" id="p2pts"></span>
-                <span class="body-small" id="p2pct" style="opacity:.8"></span>
+                <span class="body-small" id="p2pct" style="opacity:.75"></span>
               </div>
             </div>
             <span class="caret">›</span>
@@ -389,11 +403,13 @@ body {
 
     <!-- ── V3: Icon hero ── -->
     <div class="iter">
-      <div class="iter-label">
+      <div class="iter-header">
         <div class="iter-num heading-eyebrow">3</div>
-        <span class="iter-name heading-eyebrow">Icon Hero — direction glyph anchors the eye</span>
+        <div class="iter-meta">
+          <span class="iter-name heading-eyebrow">Icon Hero — direction glyph anchors the eye</span>
+          <span class="iter-desc body-small">Tinted icon square draws the eye first. Sentiment at heading-large right; delta directly below.</span>
+        </div>
       </div>
-      <div class="iter-desc body-small">Tinted icon square draws the eye first. Sentiment at heading-large right; delta directly below.</div>
       <div class="phone">
         <div class="card v3">
           <div class="card-eyebrow">
@@ -410,7 +426,7 @@ body {
               <div class="delta-sub">
                 <span class="heading-small" id="p3pts"></span>
                 <span class="body-small" id="p3pct" style="color:var(--contentSecondary)"></span>
-                <span class="caret" style="margin-left:0">›</span>
+                <span class="caret caret--push">›</span>
               </div>
             </div>
           </div>
@@ -430,11 +446,13 @@ body {
 
     <!-- ── V4: Number-first (delta as hero) ── -->
     <div class="iter">
-      <div class="iter-label">
+      <div class="iter-header">
         <div class="iter-num heading-eyebrow">4</div>
-        <span class="iter-name heading-eyebrow">Number-First — delta at display-base</span>
+        <div class="iter-meta">
+          <span class="iter-name heading-eyebrow">Number-First — delta at display-base</span>
+          <span class="iter-desc body-small">Exact premium/discount in points leads at display-base. Sentiment demoted to a small pill chip above.</span>
+        </div>
       </div>
-      <div class="iter-desc body-small">Inverted hierarchy: the exact premium/discount in points leads at display-base. Sentiment demoted to a small pill chip.</div>
       <div class="phone">
         <div class="card v4">
           <div class="card-eyebrow">
@@ -450,9 +468,9 @@ body {
             <div class="number-row">
               <span class="display-base" id="p4pts"></span>
               <span class="heading-base" id="p4pct"></span>
-              <span class="caret" style="margin-left:0">›</span>
+              <span class="caret">›</span>
             </div>
-            <span class="body-small" id="p4dir" style="color:var(--contentSecondary);margin-top:2px;display:block;"></span>
+            <span class="body-small" id="p4dir" style="color:var(--contentSecondary)"></span>
           </div>
           <div class="price-row">
             <div class="pg">
@@ -470,11 +488,13 @@ body {
 
     <!-- ── V5: Two-column split ── -->
     <div class="iter">
-      <div class="iter-label">
+      <div class="iter-header">
         <div class="iter-num heading-eyebrow">5</div>
-        <span class="iter-name heading-eyebrow">Split — sentiment left, delta right</span>
+        <div class="iter-meta">
+          <span class="iter-name heading-eyebrow">Split — sentiment left, delta right</span>
+          <span class="iter-desc body-small">Left column owns sentiment at heading-large. Right column owns pts + % right-aligned. One scan, both questions.</span>
+        </div>
       </div>
-      <div class="iter-desc body-small">Left column owns sentiment at heading-large. Right column owns pts + % right-aligned. One scan answers both questions.</div>
       <div class="phone">
         <div class="card v5">
           <div class="card-eyebrow">
@@ -567,14 +587,14 @@ function render() {
   const chip = document.getElementById('chip4');
   if (chip) {
     chip.style.background = s.ibg;
-    chip.style.borderColor = s.cdot.replace('var(--content', 'var(--border').replace('Subtle)','').replace('var(--border','var(--content');
     chip.style.borderColor = s.cdot;
   }
-  setColor('chipdot4', s.cdot);   setStyle('chipdot4', 'background', s.colorRaw);
+  setStyle('chipdot4', 'background', s.colorRaw);
   setText('s4', s.label);         setColor('s4', s.ctxt);
   setText('p4pts', s.pts);        setColor('p4pts', s.color);
   setText('p4pct', s.pct);        setColor('p4pct', s.color);
   setText('p4dir', s.dir);
+
   setText('g4', s.gift);          setText('n4', s.nifty);
 
   /* V5 */
