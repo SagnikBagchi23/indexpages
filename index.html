@@ -145,17 +145,11 @@ body {
   position: sticky; top: 0; height: 100vh; overflow-y: auto;
 }
 .panel-title {
-  font-family: 'Sohne', sans-serif; font-weight: 500;
-  font-size: 11px; line-height: 16px;
-  letter-spacing: 0.15em; text-transform: uppercase;
   color: var(--contentTertiary);
   padding-bottom: 16px; border-bottom: 1px solid var(--borderPrimary);
 }
 .pgroup { display: flex; flex-direction: column; gap: 8px; }
 .pgroup-label {
-  font-family: 'GrowwSans', sans-serif; font-weight: 500;
-  font-size: 10px; line-height: 12px;
-  letter-spacing: 0.12em; text-transform: uppercase;
   color: var(--contentTertiary);
 }
 .pbtn {
@@ -163,7 +157,6 @@ body {
   border: 1px solid var(--borderPrimary); border-radius: 8px;
   padding: 8px 12px;
   color: var(--contentSecondary);
-  font-family: 'GrowwSans', sans-serif; font-size: 12px; font-weight: 400;
   cursor: pointer; text-align: left;
   display: flex; align-items: center; gap: 8px;
   transition: all 0.12s ease; width: 100%;
@@ -178,15 +171,8 @@ body {
 
 /* ── Main area ── */
 .main { flex: 1; padding: 40px 48px; overflow-y: auto; }
-.main-h {
-  font-family: 'Sohne', sans-serif; font-weight: 500;
-  font-size: 22px; line-height: 30px;
-  color: var(--contentPrimary); margin-bottom: 4px;
-}
-.main-sub {
-  font-family: 'GrowwSans', sans-serif; font-size: 13px;
-  color: var(--contentSecondary); margin-bottom: 48px;
-}
+.main-h { color: var(--contentPrimary); margin-bottom: 4px; }
+.main-sub { color: var(--contentSecondary); margin-bottom: 48px; }
 
 /* ── Card grid ── */
 .grid { display: flex; flex-direction: column; gap: 48px; }
@@ -196,17 +182,12 @@ body {
 .iter-num {
   width: 22px; height: 22px; border-radius: 50%;
   border: 1px solid var(--borderPrimary);
-  font-family: 'Sohne', sans-serif; font-size: 11px; font-weight: 500;
   color: var(--contentTertiary);
   display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
 }
-.iter-name {
-  font-family: 'Sohne', sans-serif; font-size: 11px; font-weight: 500;
-  color: var(--contentTertiary);
-  letter-spacing: 0.08em; text-transform: uppercase;
-}
+.iter-name { color: var(--contentTertiary); }
 .iter-desc {
-  font-family: 'GrowwSans', sans-serif; font-size: 12px;
   color: var(--contentDisabled);
   margin-left: 32px; margin-top: -8px;
 }
@@ -295,46 +276,46 @@ body {
      SIMULATION PANEL
 ════════════════════════ -->
 <aside class="panel">
-  <div class="panel-title">Scenario Simulator</div>
+  <div class="panel-title heading-eyebrow">Scenario Simulator</div>
 
   <div class="pgroup" id="g-signal">
-    <div class="pgroup-label">Market Signal</div>
-    <button class="pbtn on" data-key="sgu" onclick="pick('signal',this)">
+    <div class="pgroup-label heading-eyebrow">Market Signal</div>
+    <button class="pbtn heading-xsmall on" data-key="sgu" onclick="pick('signal',this)">
       <span class="sdot" style="background:var(--contentPositive)"></span>Strong Gap-Up
     </button>
-    <button class="pbtn" data-key="mgu" onclick="pick('signal',this)">
+    <button class="pbtn heading-xsmall" data-key="mgu" onclick="pick('signal',this)">
       <span class="sdot" style="background:var(--contentPositive)"></span>Mild Gap-Up
     </button>
-    <button class="pbtn" data-key="flat" onclick="pick('signal',this)">
+    <button class="pbtn heading-xsmall" data-key="flat" onclick="pick('signal',this)">
       <span class="sdot" style="background:var(--contentWarning)"></span>Flat Open
     </button>
-    <button class="pbtn" data-key="mgd" onclick="pick('signal',this)">
+    <button class="pbtn heading-xsmall" data-key="mgd" onclick="pick('signal',this)">
       <span class="sdot" style="background:var(--contentNegative)"></span>Mild Gap-Down
     </button>
-    <button class="pbtn" data-key="sgd" onclick="pick('signal',this)">
+    <button class="pbtn heading-xsmall" data-key="sgd" onclick="pick('signal',this)">
       <span class="sdot" style="background:var(--contentNegative)"></span>Strong Gap-Down
     </button>
   </div>
 
   <div class="pgroup" id="g-fresh">
-    <div class="pgroup-label">Data Freshness</div>
-    <button class="pbtn on" data-key="live" onclick="pick('fresh',this)">
+    <div class="pgroup-label heading-eyebrow">Data Freshness</div>
+    <button class="pbtn heading-xsmall on" data-key="live" onclick="pick('fresh',this)">
       <span class="freshness-dot freshness-dot--live" style="animation:none"></span>Live
     </button>
-    <button class="pbtn" data-key="stale" onclick="pick('fresh',this)">
+    <button class="pbtn heading-xsmall" data-key="stale" onclick="pick('fresh',this)">
       <span class="freshness-dot freshness-dot--stale"></span>Stale · 6 min ago
     </button>
-    <button class="pbtn" data-key="off" onclick="pick('fresh',this)">
+    <button class="pbtn heading-xsmall" data-key="off" onclick="pick('fresh',this)">
       <span class="freshness-dot freshness-dot--off"></span>Market Closed
     </button>
   </div>
 
   <div class="pgroup" id="g-timing">
-    <div class="pgroup-label">Market Timing</div>
-    <button class="pbtn on" data-key="pre"  onclick="pick('timing',this)">Pre-Market</button>
-    <button class="pbtn"    data-key="mkt"  onclick="pick('timing',this)">Market Hours</button>
-    <button class="pbtn"    data-key="post" onclick="pick('timing',this)">Post-Close</button>
-    <button class="pbtn"    data-key="wknd" onclick="pick('timing',this)">Weekend</button>
+    <div class="pgroup-label heading-eyebrow">Market Timing</div>
+    <button class="pbtn heading-xsmall on" data-key="pre"  onclick="pick('timing',this)">Pre-Market</button>
+    <button class="pbtn heading-xsmall"    data-key="mkt"  onclick="pick('timing',this)">Market Hours</button>
+    <button class="pbtn heading-xsmall"    data-key="post" onclick="pick('timing',this)">Post-Close</button>
+    <button class="pbtn heading-xsmall"    data-key="wknd" onclick="pick('timing',this)">Weekend</button>
   </div>
 </aside>
 
@@ -342,18 +323,18 @@ body {
      MAIN
 ════════════════════════ -->
 <main class="main">
-  <div class="main-h">Opening Outlook Card</div>
-  <div class="main-sub">5 design iterations · GIFT Nifty · Mint DS v0.19 dark</div>
+  <div class="main-h heading-large">Opening Outlook Card</div>
+  <div class="main-sub body-small">5 design iterations · GIFT Nifty · Mint DS v0.19 dark</div>
 
   <div class="grid">
 
     <!-- ── V1: Standard ── -->
     <div class="iter">
       <div class="iter-label">
-        <div class="iter-num">1</div>
-        <span class="iter-name">Standard — signal first</span>
+        <div class="iter-num heading-eyebrow">1</div>
+        <span class="iter-name heading-eyebrow">Standard — signal first</span>
       </div>
-      <div class="iter-desc">Faithful to Figma. Sentiment at heading-base, premium in footer sentence.</div>
+      <div class="iter-desc body-small">Faithful to Figma. Sentiment at heading-base, premium in footer sentence.</div>
       <div class="phone">
         <div class="card v1">
           <div class="card-header">
@@ -390,10 +371,10 @@ body {
     <!-- ── V2: Icon Hero ── -->
     <div class="iter">
       <div class="iter-label">
-        <div class="iter-num">2</div>
-        <span class="iter-name">Icon Hero — direction glyph + display text</span>
+        <div class="iter-num heading-eyebrow">2</div>
+        <span class="iter-name heading-eyebrow">Icon Hero — direction glyph + display text</span>
       </div>
-      <div class="iter-desc">Direction icon in tinted square. Sentiment at display-small. Premium pts inline below.</div>
+      <div class="iter-desc body-small">Direction icon in tinted square. Sentiment at display-small. Premium pts inline below.</div>
       <div class="phone">
         <div class="card v2">
           <div class="card-header">
@@ -435,10 +416,10 @@ body {
     <!-- ── V3: Gauge ── -->
     <div class="iter">
       <div class="iter-label">
-        <div class="iter-num">3</div>
-        <span class="iter-name">Gauge — 5-segment spectrum bar</span>
+        <div class="iter-num heading-eyebrow">3</div>
+        <span class="iter-name heading-eyebrow">Gauge — 5-segment spectrum bar</span>
       </div>
-      <div class="iter-desc">Strength bar across the gap spectrum. Two lit segments for strong signals.</div>
+      <div class="iter-desc body-small">Strength bar across the gap spectrum. Two lit segments for strong signals.</div>
       <div class="phone">
         <div class="card v3">
           <div class="card-header">
@@ -489,10 +470,10 @@ body {
     <!-- ── V4: Split ── -->
     <div class="iter">
       <div class="iter-label">
-        <div class="iter-num">4</div>
-        <span class="iter-name">Split — sentiment + premium on same row</span>
+        <div class="iter-num heading-eyebrow">4</div>
+        <span class="iter-name heading-eyebrow">Split — sentiment + premium on same row</span>
       </div>
-      <div class="iter-desc">Signal label left, pts + % right-aligned. One scan, two answers.</div>
+      <div class="iter-desc body-small">Signal label left, pts + % right-aligned. One scan, two answers.</div>
       <div class="phone">
         <div class="card v4">
           <div class="card-header">
@@ -530,10 +511,10 @@ body {
     <!-- ── V5: Chip + Large ── -->
     <div class="iter">
       <div class="iter-label">
-        <div class="iter-num">5</div>
-        <span class="iter-name">Chip + Large — number as hero</span>
+        <div class="iter-num heading-eyebrow">5</div>
+        <span class="iter-name heading-eyebrow">Chip + Large — number as hero</span>
       </div>
-      <div class="iter-desc">Inverted hierarchy: premium value at display-base. Sentiment is a small pill chip.</div>
+      <div class="iter-desc body-small">Inverted hierarchy: premium value at display-base. Sentiment is a small pill chip.</div>
       <div class="phone">
         <div class="card v5">
           <div class="card-header">
