@@ -35,18 +35,10 @@
 /* ── Icon classes ── */
 [class^="gh-standard-"], [class*=" gh-standard-"] {
   font-family: 'GrowwHugeStandard' !important;
-  font-style: normal;
-  font-weight: normal;
-  font-variant: normal;
-  text-transform: none;
-  line-height: 1;
+  font-style: normal; font-weight: normal; font-variant: normal;
+  text-transform: none; line-height: 1;
   -webkit-font-smoothing: antialiased;
 }
-.gh-standard-arrow-right-01::before { content: '\e900'; }
-.gh-standard-arrow-up-01::before    { content: '\e901'; }
-.gh-standard-arrow-down-01::before  { content: '\e902'; }
-.gh-standard-chart-line-01::before  { content: '\e903'; }
-.gh-standard-information-circle::before { content: '\e904'; }
 
 /* ── Base reset ── */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -157,7 +149,7 @@ body {
 .grid { display: flex; flex-direction: column; gap: 64px; }
 .iter { display: flex; flex-direction: column; gap: 16px; }
 
-/* Iteration header: number badge + meta (name + desc) side by side */
+/* Iteration header: number badge + meta (name + desc + badge) side by side */
 .iter-header { display: flex; align-items: flex-start; gap: 10px; }
 .iter-num {
   width: 22px; height: 22px; border-radius: 50%;
@@ -170,6 +162,14 @@ body {
 .iter-meta { display: flex; flex-direction: column; gap: 4px; padding-top: 3px; }
 .iter-name { color: var(--contentSecondary); }
 .iter-desc { color: var(--contentDisabled); }
+.iter-badge {
+  display: inline-flex; align-items: center;
+  background: var(--backgroundPositiveSubtle);
+  color: var(--contentAccent);
+  border-radius: 4px;
+  padding: 2px 7px;
+  margin-top: 2px; align-self: flex-start;
+}
 
 /* ── Card shell ── */
 .phone { width: 360px; }
@@ -208,18 +208,27 @@ body {
 .caret--push { margin-left: auto; }
 
 /* ════════════════════════════════════════
-   V1 — Sentiment Hero, Delta inline
+   V4 (pos 1) — Number-First · RECOMMENDED
+   Delta as hero: pts at display-base lands first.
+   Sentiment label below as colored confirmation text.
 ════════════════════════════════════════ */
-.v1 .sentiment-wrap {
-  padding: 14px 16px 0;
+.v4 .number-hero {
+  padding: 14px 16px 16px;
+  display: flex; flex-direction: column; gap: 6px;
 }
+.v4 .number-row { display: flex; align-items: baseline; gap: 8px; }
+
+/* ════════════════════════════════════════
+   V1 (pos 2) — Sentiment Hero, Delta inline
+════════════════════════════════════════ */
+.v1 .sentiment-wrap { padding: 14px 16px 0; }
 .v1 .delta-row {
   padding: 6px 16px 16px;
   display: flex; align-items: center; gap: 8px;
 }
 
 /* ════════════════════════════════════════
-   V2 — Fullwidth tinted sentiment band
+   V2 (pos 3) — Fullwidth tinted sentiment band
 ════════════════════════════════════════ */
 .v2 .sentiment-band {
   padding: 12px 16px;
@@ -229,7 +238,7 @@ body {
 .v2 .delta-inline { display: flex; align-items: baseline; gap: 8px; }
 
 /* ════════════════════════════════════════
-   V3 — Icon hero + stacked delta
+   V3 (pos 4) — Icon hero + stacked delta
 ════════════════════════════════════════ */
 .v3 .hero-row {
   padding: 14px 16px 16px;
@@ -243,21 +252,7 @@ body {
 .v3 .delta-sub { display: flex; align-items: center; gap: 8px; }
 
 /* ════════════════════════════════════════
-   V4 — Number-first (delta as hero)
-════════════════════════════════════════ */
-.v4 .number-hero {
-  padding: 12px 16px 16px;
-  display: flex; flex-direction: column; gap: 8px;
-}
-.v4 .number-row { display: flex; align-items: baseline; gap: 6px; }
-.v4 .chip {
-  display: inline-flex; align-items: center; gap: 5px;
-  padding: 4px 10px; border-radius: 999px; border: 1px solid; align-self: flex-start;
-}
-.v4 .chip-dot { width: 5px; height: 5px; border-radius: 50%; flex-shrink: 0; }
-
-/* ════════════════════════════════════════
-   V5 — Two-column split
+   V5 (pos 5) — Two-column split
 ════════════════════════════════════════ */
 .v5 .split-body {
   padding: 14px 16px 16px;
@@ -323,13 +318,53 @@ body {
 
   <div class="grid">
 
-    <!-- ── V1: Sentiment Hero, Delta inline ── -->
+    <!-- ── 1: Number-First (was V4) — RECOMMENDED ── -->
     <div class="iter">
       <div class="iter-header">
         <div class="iter-num heading-eyebrow">1</div>
         <div class="iter-meta">
-          <span class="iter-name heading-eyebrow">Sentiment Hero — delta inline below</span>
-          <span class="iter-desc body-small">Sentiment at display-small dominates. Delta pts + % sit directly below with a tap caret.</span>
+          <span class="iter-name heading-eyebrow">Number-First — delta at display-base</span>
+          <span class="iter-desc body-small">The exact gap in points hits first at display-base. Color carries the direction. Sentiment label below as a quiet confirmation.</span>
+          <span class="iter-badge heading-eyebrow">Recommended</span>
+        </div>
+      </div>
+      <div class="phone">
+        <div class="card v4">
+          <div class="card-eyebrow">
+            <span class="heading-eyebrow lbl">Opening Outlook</span>
+            <span class="fdot" id="d4"></span>
+            <span class="body-small timing" id="t4"></span>
+          </div>
+          <div class="number-hero">
+            <div class="number-row">
+              <span class="display-base" id="p4pts"></span>
+              <span class="heading-small" id="p4pct"></span>
+              <span class="caret">›</span>
+            </div>
+            <span class="body-small-heavy" id="s4"></span>
+            <span class="body-small" id="p4dir" style="color:var(--contentSecondary)"></span>
+          </div>
+          <div class="price-row">
+            <div class="pg">
+              <span class="heading-eyebrow lbl">GIFT Nifty</span>
+              <span class="heading-xsmall val" id="g4"></span>
+            </div>
+            <div class="pg r">
+              <span class="heading-eyebrow lbl">Nifty 50</span>
+              <span class="heading-xsmall val" id="n4"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── 2: Sentiment Hero (was V1) ── -->
+    <div class="iter">
+      <div class="iter-header">
+        <div class="iter-num heading-eyebrow">2</div>
+        <div class="iter-meta">
+          <span class="iter-name heading-eyebrow">Sentiment Hero — verdict at display-small</span>
+          <span class="iter-desc body-small">Verdict label dominates. Works when the qualitative signal matters more than the exact number.</span>
         </div>
       </div>
       <div class="phone">
@@ -361,13 +396,13 @@ body {
       </div>
     </div>
 
-    <!-- ── V2: Tinted sentiment band ── -->
+    <!-- ── 3: Tinted Band (was V2) ── -->
     <div class="iter">
       <div class="iter-header">
-        <div class="iter-num heading-eyebrow">2</div>
+        <div class="iter-num heading-eyebrow">3</div>
         <div class="iter-meta">
           <span class="iter-name heading-eyebrow">Tinted Band — full-width sentiment + delta</span>
-          <span class="iter-desc body-small">Sentiment and delta live inside one full-width tinted band. Strong signal, minimal height.</span>
+          <span class="iter-desc body-small">Sentiment and delta share one tinted band. Compact height, strong color signal.</span>
         </div>
       </div>
       <div class="phone">
@@ -401,13 +436,13 @@ body {
       </div>
     </div>
 
-    <!-- ── V3: Icon hero ── -->
+    <!-- ── 4: Icon Hero (was V3) ── -->
     <div class="iter">
       <div class="iter-header">
-        <div class="iter-num heading-eyebrow">3</div>
+        <div class="iter-num heading-eyebrow">4</div>
         <div class="iter-meta">
           <span class="iter-name heading-eyebrow">Icon Hero — direction glyph anchors the eye</span>
-          <span class="iter-desc body-small">Tinted icon square draws the eye first. Sentiment at heading-large right; delta directly below.</span>
+          <span class="iter-desc body-small">Tinted icon square draws the eye first. Sentiment at heading-large; delta directly below.</span>
         </div>
       </div>
       <div class="phone">
@@ -444,55 +479,13 @@ body {
       </div>
     </div>
 
-    <!-- ── V4: Number-first (delta as hero) ── -->
-    <div class="iter">
-      <div class="iter-header">
-        <div class="iter-num heading-eyebrow">4</div>
-        <div class="iter-meta">
-          <span class="iter-name heading-eyebrow">Number-First — delta at display-base</span>
-          <span class="iter-desc body-small">Exact premium/discount in points leads at display-base. Sentiment demoted to a small pill chip above.</span>
-        </div>
-      </div>
-      <div class="phone">
-        <div class="card v4">
-          <div class="card-eyebrow">
-            <span class="heading-eyebrow lbl">Opening Outlook</span>
-            <span class="fdot" id="d4"></span>
-            <span class="body-small timing" id="t4"></span>
-          </div>
-          <div class="number-hero">
-            <div class="chip" id="chip4">
-              <span class="chip-dot" id="chipdot4"></span>
-              <span class="body-small-heavy" id="s4"></span>
-            </div>
-            <div class="number-row">
-              <span class="display-base" id="p4pts"></span>
-              <span class="heading-base" id="p4pct"></span>
-              <span class="caret">›</span>
-            </div>
-            <span class="body-small" id="p4dir" style="color:var(--contentSecondary)"></span>
-          </div>
-          <div class="price-row">
-            <div class="pg">
-              <span class="heading-eyebrow lbl">GIFT Nifty</span>
-              <span class="heading-xsmall val" id="g4"></span>
-            </div>
-            <div class="pg r">
-              <span class="heading-eyebrow lbl">Nifty 50</span>
-              <span class="heading-xsmall val" id="n4"></span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- ── V5: Two-column split ── -->
+    <!-- ── 5: Two-column split (was V5) ── -->
     <div class="iter">
       <div class="iter-header">
         <div class="iter-num heading-eyebrow">5</div>
         <div class="iter-meta">
           <span class="iter-name heading-eyebrow">Split — sentiment left, delta right</span>
-          <span class="iter-desc body-small">Left column owns sentiment at heading-large. Right column owns pts + % right-aligned. One scan, both questions.</span>
+          <span class="iter-desc body-small">Left column owns the verdict; right column owns pts + % right-aligned. One scan answers both questions.</span>
         </div>
       </div>
       <div class="phone">
@@ -535,15 +528,15 @@ body {
 
 <script>
 const SIGNALS = {
-  sgu:  { label:'Strong Gap-Up',   color:'var(--contentOnPositiveSubtle)', colorRaw:'#46D5A7', pts:'+1,000', pct:'+4.30%', dir:'premium over Nifty 50', gift:'24,090.24', nifty:'23,090.24', ibg:'var(--backgroundPositiveSubtle)', chip:'pos', cdot:'var(--contentPositive)',  ctxt:'var(--contentOnPositiveSubtle)', arrow:'↑' },
-  mgu:  { label:'Mild Gap-Up',     color:'var(--contentOnPositiveSubtle)', colorRaw:'#46D5A7', pts:'+280',   pct:'+1.20%', dir:'premium over Nifty 50', gift:'23,370.24', nifty:'23,090.24', ibg:'var(--backgroundPositiveSubtle)', chip:'pos', cdot:'var(--contentPositive)',  ctxt:'var(--contentOnPositiveSubtle)', arrow:'↑' },
-  flat: { label:'Flat Open',       color:'var(--contentOnWarningSubtle)',  colorRaw:'#F5BC56', pts:'±45',    pct:'±0.19%', dir:'slight premium',         gift:'23,135.24', nifty:'23,090.24', ibg:'var(--backgroundWarningSubtle)',  chip:'flat',cdot:'var(--contentWarning)', ctxt:'var(--contentOnWarningSubtle)',  arrow:'→' },
-  mgd:  { label:'Mild Gap-Down',   color:'var(--contentOnNegativeSubtle)', colorRaw:'#FF9479', pts:'−280',   pct:'−1.20%', dir:'discount to Nifty 50',   gift:'22,810.24', nifty:'23,090.24', ibg:'var(--backgroundNegativeSubtle)', chip:'neg', cdot:'var(--contentNegative)', ctxt:'var(--contentOnNegativeSubtle)', arrow:'↓' },
-  sgd:  { label:'Strong Gap-Down', color:'var(--contentOnNegativeSubtle)', colorRaw:'#FF9479', pts:'−1,000', pct:'−4.30%', dir:'discount to Nifty 50',   gift:'22,090.24', nifty:'23,090.24', ibg:'var(--backgroundNegativeSubtle)', chip:'neg', cdot:'var(--contentNegative)', ctxt:'var(--contentOnNegativeSubtle)', arrow:'↓' },
+  sgu:  { label:'Strong Gap-Up',   color:'var(--contentOnPositiveSubtle)', colorRaw:'#46D5A7', pts:'+1,000', pct:'+4.30%', dir:'premium over Nifty 50', gift:'24,090.24', nifty:'23,090.24', ibg:'var(--backgroundPositiveSubtle)', cdot:'var(--contentPositive)', arrow:'↑' },
+  mgu:  { label:'Mild Gap-Up',     color:'var(--contentOnPositiveSubtle)', colorRaw:'#46D5A7', pts:'+280',   pct:'+1.20%', dir:'premium over Nifty 50', gift:'23,370.24', nifty:'23,090.24', ibg:'var(--backgroundPositiveSubtle)', cdot:'var(--contentPositive)', arrow:'↑' },
+  flat: { label:'Flat Open',       color:'var(--contentOnWarningSubtle)',  colorRaw:'#F5BC56', pts:'±45',    pct:'±0.19%', dir:'slight premium',         gift:'23,135.24', nifty:'23,090.24', ibg:'var(--backgroundWarningSubtle)',  cdot:'var(--contentWarning)', arrow:'→' },
+  mgd:  { label:'Mild Gap-Down',   color:'var(--contentOnNegativeSubtle)', colorRaw:'#FF9479', pts:'−280',   pct:'−1.20%', dir:'discount to Nifty 50',   gift:'22,810.24', nifty:'23,090.24', ibg:'var(--backgroundNegativeSubtle)', cdot:'var(--contentNegative)', arrow:'↓' },
+  sgd:  { label:'Strong Gap-Down', color:'var(--contentOnNegativeSubtle)', colorRaw:'#FF9479', pts:'−1,000', pct:'−4.30%', dir:'discount to Nifty 50',   gift:'22,090.24', nifty:'23,090.24', ibg:'var(--backgroundNegativeSubtle)', cdot:'var(--contentNegative)', arrow:'↓' },
 };
 
-const FRESH   = { live:{cls:'fdot--live'}, stale:{cls:'fdot--stale'}, off:{cls:'fdot--off'} };
-const TIMING  = { pre:'Pre-market · 8:45 AM', mkt:'Market hours · 11:32 AM', post:'Post-close · 4:18 PM', wknd:'Weekend · Indicative for Mon' };
+const FRESH  = { live:{cls:'fdot--live'}, stale:{cls:'fdot--stale'}, off:{cls:'fdot--off'} };
+const TIMING = { pre:'Pre-market · 8:45 AM', mkt:'Market hours · 11:32 AM', post:'Post-close · 4:18 PM', wknd:'Weekend · Indicative for Mon' };
 
 let cur = { signal:'sgu', fresh:'live', timing:'pre' };
 
@@ -562,47 +555,40 @@ function render() {
   });
   [1,2,3,4,5].forEach(i => setText('t'+i, t));
 
-  /* V1 */
-  setText('s1', s.label);      setColor('s1', s.color);
-  setText('p1pts', s.pts);     setColor('p1pts', s.color);
-  setText('p1pct', s.pct);     setColor('p1pct', s.color);
-  setText('g1', s.gift);       setText('n1', s.nifty);
-
-  /* V2 */
-  setText('s2', s.label);      setColor('s2', s.color);
-  setText('p2pts', s.pts);     setColor('p2pts', s.color);
-  setText('p2pct', s.pct);     setColor('p2pct', s.color);
-  setStyle('band2', 'background', s.ibg);
-  setText('g2', s.gift);       setText('n2', s.nifty);
-
-  /* V3 */
-  setText('s3', s.label);      setColor('s3', s.color);
-  setText('p3pts', s.pts);     setColor('p3pts', s.color);
-  setText('p3pct', s.pct);     setColor('p3pct', s.color);
-  setStyle('icon3', 'background', s.ibg);
-  setText('arrow3', s.arrow);  setColor('arrow3', s.colorRaw);
-  setText('g3', s.gift);       setText('n3', s.nifty);
-
-  /* V4 */
-  const chip = document.getElementById('chip4');
-  if (chip) {
-    chip.style.background = s.ibg;
-    chip.style.borderColor = s.cdot;
-  }
-  setStyle('chipdot4', 'background', s.colorRaw);
-  setText('s4', s.label);         setColor('s4', s.ctxt);
-  setText('p4pts', s.pts);        setColor('p4pts', s.color);
-  setText('p4pct', s.pct);        setColor('p4pct', s.color);
+  /* V4 — Number-First (pos 1) */
+  setText('p4pts', s.pts);   setColor('p4pts', s.color);
+  setText('p4pct', s.pct);   setColor('p4pct', s.color);
+  setText('s4', s.label);    setColor('s4', s.color);
   setText('p4dir', s.dir);
+  setText('g4', s.gift);     setText('n4', s.nifty);
 
-  setText('g4', s.gift);          setText('n4', s.nifty);
+  /* V1 — Sentiment Hero (pos 2) */
+  setText('s1', s.label);    setColor('s1', s.color);
+  setText('p1pts', s.pts);   setColor('p1pts', s.color);
+  setText('p1pct', s.pct);   setColor('p1pct', s.color);
+  setText('g1', s.gift);     setText('n1', s.nifty);
 
-  /* V5 */
-  setText('s5', s.label);         setColor('s5', s.color);
+  /* V2 — Tinted Band (pos 3) */
+  setText('s2', s.label);    setColor('s2', s.color);
+  setText('p2pts', s.pts);   setColor('p2pts', s.color);
+  setText('p2pct', s.pct);   setColor('p2pct', s.color);
+  setStyle('band2', 'background', s.ibg);
+  setText('g2', s.gift);     setText('n2', s.nifty);
+
+  /* V3 — Icon Hero (pos 4) */
+  setText('s3', s.label);    setColor('s3', s.color);
+  setText('p3pts', s.pts);   setColor('p3pts', s.color);
+  setText('p3pct', s.pct);   setColor('p3pct', s.color);
+  setStyle('icon3', 'background', s.ibg);
+  setText('arrow3', s.arrow); setColor('arrow3', s.colorRaw);
+  setText('g3', s.gift);     setText('n3', s.nifty);
+
+  /* V5 — Split (pos 5) */
+  setText('s5', s.label);    setColor('s5', s.color);
   setText('p5dir', s.dir);
-  setText('p5pts', s.pts);        setColor('p5pts', s.color);
-  setText('p5pct', s.pct);        setColor('p5pct', s.color);
-  setText('g5', s.gift);          setText('n5', s.nifty);
+  setText('p5pts', s.pts);   setColor('p5pts', s.color);
+  setText('p5pct', s.pct);   setColor('p5pct', s.color);
+  setText('g5', s.gift);     setText('n5', s.nifty);
 }
 
 function pick(group, btn) {
