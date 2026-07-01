@@ -141,13 +141,13 @@ body {
 .pbtn .sdot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
 
 /* ── Main ── */
-.main { flex: 1; padding: 40px 56px; overflow-y: auto; }
+.main { flex: 1; padding: 40px 44px; overflow-y: auto; }
 .main-h   { color: var(--contentPrimary); margin-bottom: 6px; }
 .main-sub { color: var(--contentSecondary); margin-bottom: 40px; }
 
-/* ── Grid ── */
-.grid { display: flex; flex-direction: column; gap: 64px; }
-.iter { display: flex; flex-direction: column; gap: 16px; }
+/* ── Grid — 3 × 2 ── */
+.grid { display: grid; grid-template-columns: repeat(3, 360px); gap: 48px 28px; }
+.iter { display: flex; flex-direction: column; gap: 14px; }
 
 /* Iteration header: number badge + meta (name + desc + badge) side by side */
 .iter-header { display: flex; align-items: flex-start; gap: 10px; }
