@@ -5,37 +5,50 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Opening Outlook — 5 Iterations</title>
 
-<!-- Icon stylesheet — Mint DS standard brand -->
-<link rel="stylesheet" href="https://mint-design-system.vercel.app/icons/standard/groww-huge-standard.css">
-
 <style>
-/* ── Font faces (verbatim from Mint DS CSS starter block) ── */
+/* ── Font faces — local copies only ── */
 @font-face {
   font-family: 'Sohne';
-  src: url('https://mint-design-system.vercel.app/typography/Sohne-Kraftig.otf') format('opentype');
+  src: url('fonts/Sohne-Kraftig.otf') format('opentype');
   font-weight: 500;
   font-display: swap;
 }
 @font-face {
   font-family: 'GrowwSans';
-  src: url('https://mint-design-system.vercel.app/typography/GrowwSans-Regular.otf') format('opentype');
+  src: url('fonts/GrowwSans-Regular.otf') format('opentype');
   font-weight: 400;
   font-display: swap;
 }
 @font-face {
   font-family: 'GrowwSans';
-  src: url('https://mint-design-system.vercel.app/typography/GrowwSans-Medium.otf') format('opentype');
+  src: url('fonts/GrowwSans-Medium.otf') format('opentype');
   font-weight: 500;
   font-display: swap;
 }
 @font-face {
   font-family: 'GrowwHugeStandard';
-  src: url('https://mint-design-system.vercel.app/icons/standard/groww-huge-standard.woff2') format('woff2'),
-       url('https://mint-design-system.vercel.app/icons/standard/groww-huge-standard.otf') format('opentype');
+  src: url('fonts/groww-huge-standard.woff2') format('woff2'),
+       url('fonts/groww-huge-standard.otf') format('opentype');
   font-display: swap;
 }
 
-/* ── Base reset + font application (verbatim from Mint DS starter block) ── */
+/* ── Icon classes ── */
+[class^="gh-standard-"], [class*=" gh-standard-"] {
+  font-family: 'GrowwHugeStandard' !important;
+  font-style: normal;
+  font-weight: normal;
+  font-variant: normal;
+  text-transform: none;
+  line-height: 1;
+  -webkit-font-smoothing: antialiased;
+}
+.gh-standard-arrow-right-01::before { content: '\e900'; }
+.gh-standard-arrow-up-01::before    { content: '\e901'; }
+.gh-standard-arrow-down-01::before  { content: '\e902'; }
+.gh-standard-chart-line-01::before  { content: '\e903'; }
+.gh-standard-information-circle::before { content: '\e904'; }
+
+/* ── Base reset ── */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 body {
   font-family: 'GrowwSans', -apple-system, sans-serif;
@@ -47,111 +60,76 @@ body {
   min-height: 100vh;
 }
 
-/* ── Font utility classes (verbatim from Mint DS starter block) ── */
-.body-small        { font-family: 'GrowwSans', sans-serif; font-weight: 400; font-size: 12px; line-height: 18px; }
-.body-small-heavy  { font-family: 'GrowwSans', sans-serif; font-weight: 500; font-size: 12px; line-height: 18px; }
-.body-base         { font-family: 'GrowwSans', sans-serif; font-weight: 400; font-size: 14px; line-height: 20px; }
-.body-base-heavy   { font-family: 'GrowwSans', sans-serif; font-weight: 500; font-size: 14px; line-height: 20px; }
-.body-large        { font-family: 'GrowwSans', sans-serif; font-weight: 400; font-size: 16px; line-height: 24px; }
-.body-large-heavy  { font-family: 'GrowwSans', sans-serif; font-weight: 500; font-size: 16px; line-height: 24px; }
-.heading-eyebrow   { font-family: 'Sohne', sans-serif; font-weight: 500; font-size: 10px; line-height: 12px; letter-spacing: 0.2em; text-transform: uppercase; }
-.heading-xsmall    { font-family: 'Sohne', sans-serif; font-weight: 500; font-size: 14px; line-height: 20px; }
-.heading-small     { font-family: 'Sohne', sans-serif; font-weight: 500; font-size: 16px; line-height: 24px; }
-.heading-base      { font-family: 'Sohne', sans-serif; font-weight: 500; font-size: 18px; line-height: 28px; }
-.heading-large     { font-family: 'Sohne', sans-serif; font-weight: 500; font-size: 20px; line-height: 32px; }
-.display-small     { font-family: 'Sohne', sans-serif; font-weight: 500; font-size: 24px; line-height: 32px; }
-.display-base      { font-family: 'Sohne', sans-serif; font-weight: 500; font-size: 28px; line-height: 36px; }
+/* ── DS type classes (Mint DS v0.19) ── */
+.body-xsmall      { font-family: 'GrowwSans', sans-serif; font-weight: 500; font-size: 10px; line-height: 12px; }
+.body-small       { font-family: 'GrowwSans', sans-serif; font-weight: 400; font-size: 12px; line-height: 18px; }
+.body-small-heavy { font-family: 'GrowwSans', sans-serif; font-weight: 500; font-size: 12px; line-height: 18px; }
+.body-base        { font-family: 'GrowwSans', sans-serif; font-weight: 400; font-size: 14px; line-height: 20px; }
+.body-base-heavy  { font-family: 'GrowwSans', sans-serif; font-weight: 500; font-size: 14px; line-height: 20px; }
+.body-large       { font-family: 'GrowwSans', sans-serif; font-weight: 400; font-size: 16px; line-height: 24px; }
+.body-large-heavy { font-family: 'GrowwSans', sans-serif; font-weight: 500; font-size: 16px; line-height: 24px; }
+.heading-eyebrow  { font-family: 'Sohne', sans-serif; font-weight: 500; font-size: 10px; line-height: 12px; letter-spacing: 0.2em; text-transform: uppercase; }
+.heading-xsmall   { font-family: 'Sohne', sans-serif; font-weight: 500; font-size: 14px; line-height: 20px; }
+.heading-small    { font-family: 'Sohne', sans-serif; font-weight: 500; font-size: 16px; line-height: 24px; }
+.heading-base     { font-family: 'Sohne', sans-serif; font-weight: 500; font-size: 18px; line-height: 28px; }
+.heading-large    { font-family: 'Sohne', sans-serif; font-weight: 500; font-size: 20px; line-height: 32px; }
+.display-small    { font-family: 'Sohne', sans-serif; font-weight: 500; font-size: 24px; line-height: 32px; }
+.display-base     { font-family: 'Sohne', sans-serif; font-weight: 500; font-size: 28px; line-height: 36px; }
 
-/* body-xsmall — defined in token table §9.2, not in starter block */
-.body-xsmall { font-family: 'GrowwSans', sans-serif; font-weight: 500; font-size: 10px; line-height: 12px; }
-
-/* ── IconView wrapper (verbatim from Mint DS starter block) ── */
+/* ── IconView wrapper ── */
 .mds-iconview { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; color: inherit; }
-.mds-iconview .hgi { line-height: 1; color: inherit; }
 .mds-iconview--xsmall { width: 12px; height: 12px; font-size: 12px; }
 .mds-iconview--small  { width: 16px; height: 16px; font-size: 16px; }
 .mds-iconview--medium { width: 20px; height: 20px; font-size: 20px; }
 .mds-iconview--large  { width: 24px; height: 24px; font-size: 24px; }
 
-/* ── Dark mode tokens — resolved from Mint DS v0.19 primitives ──
-   Neutrals scale (dark): 1=#060809  2=#151819  3=#1E2224  4=#252A2C
-                           9=#696E70  10=#989EA0  12=#F2F5F7
-   Green dark: 02=#0F251D  09=#04B488  11=#46D5A7
-   Red   dark: 02=#2C1711  09=#FF5E3B  11=#FF9479
-   Yellow dark: 02=#291F0E  09=#E7A71E  11=#F5BC56
-─────────────────────────────────────────────────── */
+/* ── Dark tokens — Mint DS v0.19 ── */
 :root {
-  /* Background */
   --backgroundPrimary:        #060809;
   --backgroundSurfaceZ1:      #151819;
   --backgroundSurfaceZ2:      #1E2224;
-  --backgroundTertiary:       #1E2224;
-  --backgroundAccent:         #04B488;
-  --backgroundAccentSubtle:   #0F251D;
-  --backgroundPositive:       #04B488;
   --backgroundPositiveSubtle: #0F251D;
-  --backgroundNegative:       #FF5E3B;
   --backgroundNegativeSubtle: #2C1711;
-  --backgroundWarning:        #E7A71E;
   --backgroundWarningSubtle:  #291F0E;
   --backgroundDisabled:       #151819;
-  --backgroundTransparent:    transparent;
-  /* Border */
-  --borderPrimary:  #252A2C;
-  --borderAccent:   #04B488;
-  --borderNegative: #FF5E3B;
-  --borderDisabled: #252A2C;
-  --borderNeutral:  #F2F5F7;
-  /* Content */
-  --contentPrimary:          #F2F5F7;
-  --contentSecondary:        #989EA0;
-  --contentTertiary:         #696E70;
-  --contentDisabled:         #44494B;
-  --contentAccent:           #04B488;
-  --contentPositive:         #04B488;
-  --contentNegative:         #FF5E3B;
-  --contentWarning:          #E7A71E;
-  --contentOnColour:         #F2F5F7;
-  --contentOnPositiveSubtle: #46D5A7;
-  --contentOnNegativeSubtle: #FF9479;
-  --contentOnWarningSubtle:  #F5BC56;
+  --borderPrimary:            #252A2C;
+  --borderAccent:             #04B488;
+  --borderNegative:           #FF5E3B;
+  --contentPrimary:           #F2F5F7;
+  --contentSecondary:         #989EA0;
+  --contentTertiary:          #696E70;
+  --contentDisabled:          #44494B;
+  --contentAccent:            #04B488;
+  --contentPositive:          #04B488;
+  --contentNegative:          #FF5E3B;
+  --contentWarning:           #E7A71E;
+  --contentOnPositiveSubtle:  #46D5A7;
+  --contentOnNegativeSubtle:  #FF9479;
+  --contentOnWarningSubtle:   #F5BC56;
 }
 
 /* ── Freshness dot ── */
-.freshness-dot {
-  width: 6px; height: 6px; border-radius: 50%;
-  display: inline-block; flex-shrink: 0;
-}
-.freshness-dot--live  { background: var(--contentPositive); }
-.freshness-dot--stale { background: var(--contentWarning); }
-.freshness-dot--off   { background: var(--contentTertiary); }
-
-@keyframes pulse {
-  0%, 100% { opacity: 1; }
-  50%       { opacity: 0.35; }
-}
-.freshness-dot--live { animation: pulse 2s ease-in-out infinite; }
+.fdot { width: 6px; height: 6px; border-radius: 50%; display: inline-block; flex-shrink: 0; }
+.fdot--live  { background: var(--contentPositive); animation: pulse 2s ease-in-out infinite; }
+.fdot--stale { background: var(--contentWarning); }
+.fdot--off   { background: var(--contentTertiary); }
+@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.35} }
 
 /* ── Page layout ── */
 .layout { display: flex; width: 100%; min-height: 100vh; }
 
 /* ── Simulation panel ── */
 .panel {
-  width: 264px; min-width: 264px;
+  width: 256px; min-width: 256px;
   background: var(--backgroundSurfaceZ1);
   border-right: 1px solid var(--borderPrimary);
   padding: 24px 16px;
   display: flex; flex-direction: column; gap: 20px;
   position: sticky; top: 0; height: 100vh; overflow-y: auto;
 }
-.panel-title {
-  color: var(--contentTertiary);
-  padding-bottom: 16px; border-bottom: 1px solid var(--borderPrimary);
-}
+.panel-title { color: var(--contentTertiary); padding-bottom: 16px; border-bottom: 1px solid var(--borderPrimary); }
 .pgroup { display: flex; flex-direction: column; gap: 8px; }
-.pgroup-label {
-  color: var(--contentTertiary);
-}
+.pgroup-label { color: var(--contentTertiary); }
 .pbtn {
   background: transparent;
   border: 1px solid var(--borderPrimary); border-radius: 8px;
@@ -169,112 +147,121 @@ body {
 }
 .pbtn .sdot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
 
-/* ── Main area ── */
+/* ── Main ── */
 .main { flex: 1; padding: 40px 48px; overflow-y: auto; }
-.main-h { color: var(--contentPrimary); margin-bottom: 4px; }
+.main-h   { color: var(--contentPrimary); margin-bottom: 4px; }
 .main-sub { color: var(--contentSecondary); margin-bottom: 48px; }
 
-/* ── Card grid ── */
-.grid { display: flex; flex-direction: column; gap: 48px; }
-
+/* ── Grid ── */
+.grid { display: flex; flex-direction: column; gap: 56px; }
 .iter { display: flex; flex-direction: column; gap: 14px; }
 .iter-label { display: flex; align-items: center; gap: 10px; }
 .iter-num {
   width: 22px; height: 22px; border-radius: 50%;
   border: 1px solid var(--borderPrimary);
   color: var(--contentTertiary);
-  display: flex; align-items: center; justify-content: center;
-  flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0;
 }
 .iter-name { color: var(--contentTertiary); }
-.iter-desc {
-  color: var(--contentDisabled);
-  margin-left: 32px; margin-top: -8px;
-}
-
-.phone { width: 360px; }
+.iter-desc { color: var(--contentDisabled); margin-left: 32px; margin-top: -6px; }
 
 /* ── Card shell ── */
+.phone { width: 360px; }
 .card {
   background: var(--backgroundSurfaceZ1);
   border: 1px solid var(--borderPrimary);
   border-radius: 16px; overflow: hidden;
 }
 
-/* ── Shared card pieces ── */
-.card-header {
-  padding: 16px 16px 0;
+/* ── Shared pieces ── */
+.card-eyebrow {
+  padding: 14px 16px 0;
   display: flex; align-items: center; gap: 6px;
 }
-.card-header .heading-eyebrow { color: var(--contentSecondary); }
-.card-header .timing { color: var(--contentTertiary); margin-left: auto; }
+.card-eyebrow .lbl { color: var(--contentSecondary); }
+.card-eyebrow .timing { color: var(--contentTertiary); margin-left: auto; }
 
-.prices-row {
-  padding: 0 16px;
+.price-row {
   display: flex; justify-content: space-between; align-items: flex-start;
+  padding: 10px 16px 14px;
+  border-top: 1px solid var(--borderPrimary);
 }
 .pg { display: flex; flex-direction: column; gap: 2px; }
 .pg.r { align-items: flex-end; }
+.pg .lbl { color: var(--contentSecondary); }
+.pg .val { color: var(--contentPrimary); }
 
-.card-footer {
-  border-top: 1px solid var(--borderPrimary);
-  padding: 12px 16px;
-  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+.caret {
+  margin-left: auto; flex-shrink: 0;
+  color: var(--contentTertiary);
+  font-family: 'GrowwSans', sans-serif; font-size: 16px; line-height: 1;
 }
 
-/* ── V1 Standard ── */
-.v1 .sentiment-block { padding: 6px 16px 20px; }
-.v1 .prices-row { padding-bottom: 20px; }
-
-/* ── V2 Icon Hero ── */
-.v2 .hero {
-  padding: 10px 16px 20px;
-  display: flex; align-items: flex-start; gap: 12px;
+/* ════════════════════════════════════════
+   V1 — Sentiment Hero, Delta inline
+════════════════════════════════════════ */
+.v1 .sentiment-wrap {
+  padding: 10px 16px 0;
 }
-.v2 .hero-icon {
-  width: 40px; height: 40px; border-radius: 12px;
+.v1 .delta-row {
+  padding: 6px 16px 14px;
+  display: flex; align-items: center; gap: 6px;
+}
+
+/* ════════════════════════════════════════
+   V2 — Fullwidth tinted sentiment band
+════════════════════════════════════════ */
+.v2 .sentiment-band {
+  padding: 14px 16px;
+  display: flex; align-items: center; justify-content: space-between;
+  border-bottom: 1px solid var(--borderPrimary);
+}
+.v2 .delta-inline { display: flex; align-items: baseline; gap: 6px; }
+
+/* ════════════════════════════════════════
+   V3 — Icon hero + stacked delta
+════════════════════════════════════════ */
+.v3 .hero-row {
+  padding: 12px 16px 14px;
+  display: flex; align-items: flex-start; gap: 14px;
+}
+.v3 .hero-icon {
+  width: 44px; height: 44px; border-radius: 12px;
   display: flex; align-items: center; justify-content: center; flex-shrink: 0;
 }
-.v2 .hero-text { display: flex; flex-direction: column; gap: 3px; }
-.v2 .prices-row { padding-bottom: 16px; }
+.v3 .hero-body { display: flex; flex-direction: column; gap: 4px; }
+.v3 .delta-sub { display: flex; align-items: center; gap: 6px; }
 
-/* ── V3 Gauge ── */
-.v3 .sentiment-block { padding: 8px 16px 12px; }
-.v3 .gauge-wrap { padding: 0 16px 16px; display: flex; flex-direction: column; gap: 6px; }
-.gauge-track { display: flex; gap: 4px; }
-.gauge-seg { height: 4px; border-radius: 2px; flex: 1; background: var(--borderPrimary); transition: background 0.2s, opacity 0.2s; }
-.gauge-row-labels { display: flex; justify-content: space-between; }
-.v3 .div-line { height: 1px; background: var(--borderPrimary); }
-.v3 .prices-row { padding: 12px 16px; }
-
-/* ── V4 Split ── */
-.v4 .split { padding: 6px 16px 0; display: flex; align-items: flex-end; justify-content: space-between; gap: 8px; }
-.v4 .split-right { display: flex; flex-direction: column; align-items: flex-end; gap: 1px; }
-.v4 .prices-row { padding: 12px 16px; border-top: 1px solid var(--borderPrimary); }
-.v4 .cta { border-top: 1px solid var(--borderPrimary); padding: 10px 16px; display: flex; align-items: center; justify-content: space-between; }
-
-/* ── V5 Chip + Large ── */
-.v5 .chip-wrap { padding: 8px 16px 0; }
-.chip {
-  display: inline-flex; align-items: center; gap: 6px;
-  padding: 5px 10px 5px 8px; border-radius: 999px; border: 1px solid;
+/* ════════════════════════════════════════
+   V4 — Number-first (delta as hero)
+════════════════════════════════════════ */
+.v4 .number-hero {
+  padding: 10px 16px 14px;
+  display: flex; flex-direction: column; gap: 2px;
 }
-.chip-dot { width: 6px; height: 6px; border-radius: 50%; }
-/* rgba values derived from resolved token hex */
-.chip.pos  { background: var(--backgroundPositiveSubtle); border-color: rgba(4, 180, 136, 0.3); }
-.chip.neg  { background: var(--backgroundNegativeSubtle); border-color: rgba(255, 94, 59, 0.3); }
-.chip.flat { background: var(--backgroundWarningSubtle);  border-color: rgba(231, 167, 30, 0.3); }
+.v4 .number-row { display: flex; align-items: baseline; gap: 8px; }
+.v4 .chip {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 3px 8px; border-radius: 999px; border: 1px solid; align-self: flex-start;
+}
+.v4 .chip-dot { width: 5px; height: 5px; border-radius: 50%; }
 
-.v5 .big-num { padding: 10px 16px 16px; }
-.v5 .prices-row { padding: 0 16px 14px; }
+/* ════════════════════════════════════════
+   V5 — Two-column split
+════════════════════════════════════════ */
+.v5 .split-body {
+  padding: 10px 16px 14px;
+  display: flex; align-items: flex-start; justify-content: space-between; gap: 12px;
+}
+.v5 .split-left { display: flex; flex-direction: column; gap: 6px; }
+.v5 .split-right { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
+.v5 .caret-row { display: flex; align-items: center; gap: 4px; }
 </style>
 </head>
 <body>
 <div class="layout">
 
-<!-- ════════════════════════
-     SIMULATION PANEL
-════════════════════════ -->
+<!-- ════════════════ PANEL ════════════════ -->
 <aside class="panel">
   <div class="panel-title heading-eyebrow">Scenario Simulator</div>
 
@@ -300,13 +287,13 @@ body {
   <div class="pgroup" id="g-fresh">
     <div class="pgroup-label heading-eyebrow">Data Freshness</div>
     <button class="pbtn heading-xsmall on" data-key="live" onclick="pick('fresh',this)">
-      <span class="freshness-dot freshness-dot--live" style="animation:none"></span>Live
+      <span class="fdot fdot--live" style="animation:none"></span>Live
     </button>
     <button class="pbtn heading-xsmall" data-key="stale" onclick="pick('fresh',this)">
-      <span class="freshness-dot freshness-dot--stale"></span>Stale · 6 min ago
+      <span class="fdot fdot--stale"></span>Stale · 6 min ago
     </button>
     <button class="pbtn heading-xsmall" data-key="off" onclick="pick('fresh',this)">
-      <span class="freshness-dot freshness-dot--off"></span>Market Closed
+      <span class="fdot fdot--off"></span>Market Closed
     </button>
   </div>
 
@@ -319,237 +306,204 @@ body {
   </div>
 </aside>
 
-<!-- ════════════════════════
-     MAIN
-════════════════════════ -->
+<!-- ════════════════ MAIN ════════════════ -->
 <main class="main">
   <div class="main-h heading-large">Opening Outlook Card</div>
   <div class="main-sub body-small">5 design iterations · GIFT Nifty · Mint DS v0.19 dark</div>
 
   <div class="grid">
 
-    <!-- ── V1: Standard ── -->
+    <!-- ── V1: Sentiment Hero, Delta inline ── -->
     <div class="iter">
       <div class="iter-label">
         <div class="iter-num heading-eyebrow">1</div>
-        <span class="iter-name heading-eyebrow">Standard — signal first</span>
+        <span class="iter-name heading-eyebrow">Sentiment Hero — delta inline below</span>
       </div>
-      <div class="iter-desc body-small">Faithful to Figma. Sentiment at heading-base, premium in footer sentence.</div>
+      <div class="iter-desc body-small">Sentiment at display-small dominates. Delta pts + % sit directly below in a supporting row with caret.</div>
       <div class="phone">
         <div class="card v1">
-          <div class="card-header">
-            <span class="heading-eyebrow">Opening Outlook</span>
-            <span class="freshness-dot" id="d1"></span>
+          <div class="card-eyebrow">
+            <span class="heading-eyebrow lbl">Opening Outlook</span>
+            <span class="fdot" id="d1"></span>
             <span class="body-small timing" id="t1"></span>
           </div>
-          <div class="sentiment-block">
-            <span class="heading-base" id="s1"></span>
+          <div class="sentiment-wrap">
+            <div class="display-small" id="s1"></div>
           </div>
-          <div class="prices-row">
+          <div class="delta-row">
+            <span class="heading-small" id="p1pts"></span>
+            <span class="body-base" id="p1pct" style="color:var(--contentSecondary)"></span>
+            <span class="caret">›</span>
+          </div>
+          <div class="price-row">
             <div class="pg">
-              <span class="heading-eyebrow" style="color:var(--contentSecondary)">GIFT Nifty</span>
-              <span class="heading-small" style="color:var(--contentPrimary)" id="g1"></span>
+              <span class="heading-eyebrow lbl">GIFT Nifty</span>
+              <span class="heading-xsmall val" id="g1"></span>
             </div>
             <div class="pg r">
-              <span class="heading-eyebrow" style="color:var(--contentSecondary)">Nifty 50</span>
-              <span class="heading-small" style="color:var(--contentPrimary)" id="n1"></span>
+              <span class="heading-eyebrow lbl">Nifty 50</span>
+              <span class="heading-xsmall val" id="n1"></span>
             </div>
-          </div>
-          <div class="card-footer">
-            <span class="body-small" style="color:var(--contentSecondary)">
-              GIFT Nifty at a <span id="dir1"></span> of
-              <span class="body-small-heavy" id="p1"></span>
-            </span>
-            <span class="mds-iconview mds-iconview--small" style="color:var(--contentTertiary)">
-              <i class="gh-standard-arrow-right-01"></i>
-            </span>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- ── V2: Icon Hero ── -->
+    <!-- ── V2: Tinted sentiment band ── -->
     <div class="iter">
       <div class="iter-label">
         <div class="iter-num heading-eyebrow">2</div>
-        <span class="iter-name heading-eyebrow">Icon Hero — direction glyph + display text</span>
+        <span class="iter-name heading-eyebrow">Tinted Band — full-width sentiment + delta</span>
       </div>
-      <div class="iter-desc body-small">Direction icon in tinted square. Sentiment at display-small. Premium pts inline below.</div>
+      <div class="iter-desc body-small">Sentiment and delta live inside one full-width tinted band. Strong signal, minimal card height.</div>
       <div class="phone">
         <div class="card v2">
-          <div class="card-header">
-            <span class="heading-eyebrow">Opening Outlook</span>
-            <span class="freshness-dot" id="d2"></span>
+          <div class="card-eyebrow">
+            <span class="heading-eyebrow lbl">Opening Outlook</span>
+            <span class="fdot" id="d2"></span>
             <span class="body-small timing" id="t2"></span>
           </div>
-          <div class="hero">
-            <div class="hero-icon" id="iw2">
-              <span class="mds-iconview mds-iconview--medium" id="ii2">
-                <i class="gh-standard-arrow-up-01"></i>
-              </span>
+          <div class="sentiment-band" id="band2">
+            <div style="display:flex;flex-direction:column;gap:3px;">
+              <span class="heading-base" id="s2"></span>
+              <div class="delta-inline">
+                <span class="heading-small" id="p2pts"></span>
+                <span class="body-small" id="p2pct" style="opacity:.8"></span>
+              </div>
             </div>
-            <div class="hero-text">
-              <span class="display-small" id="s2"></span>
-              <span class="body-small" id="p2sub"></span>
-            </div>
+            <span class="caret">›</span>
           </div>
-          <div class="prices-row">
+          <div class="price-row" style="border-top:none;">
             <div class="pg">
-              <span class="heading-eyebrow" style="color:var(--contentSecondary)">GIFT Nifty</span>
-              <span class="heading-small" style="color:var(--contentPrimary)" id="g2"></span>
+              <span class="heading-eyebrow lbl">GIFT Nifty</span>
+              <span class="heading-xsmall val" id="g2"></span>
             </div>
             <div class="pg r">
-              <span class="heading-eyebrow" style="color:var(--contentSecondary)">Nifty 50</span>
-              <span class="heading-small" style="color:var(--contentPrimary)" id="n2"></span>
+              <span class="heading-eyebrow lbl">Nifty 50</span>
+              <span class="heading-xsmall val" id="n2"></span>
             </div>
-          </div>
-          <div class="card-footer">
-            <span class="body-small" style="color:var(--contentSecondary)">See gap breakdown</span>
-            <span class="mds-iconview mds-iconview--small" style="color:var(--contentTertiary)">
-              <i class="gh-standard-arrow-right-01"></i>
-            </span>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- ── V3: Gauge ── -->
+    <!-- ── V3: Icon hero ── -->
     <div class="iter">
       <div class="iter-label">
         <div class="iter-num heading-eyebrow">3</div>
-        <span class="iter-name heading-eyebrow">Gauge — 5-segment spectrum bar</span>
+        <span class="iter-name heading-eyebrow">Icon Hero — direction glyph anchors the eye</span>
       </div>
-      <div class="iter-desc body-small">Strength bar across the gap spectrum. Two lit segments for strong signals.</div>
+      <div class="iter-desc body-small">Tinted icon square draws the eye first. Sentiment at heading-large right; delta directly below.</div>
       <div class="phone">
         <div class="card v3">
-          <div class="card-header">
-            <span class="heading-eyebrow">Opening Outlook</span>
-            <span class="freshness-dot" id="d3"></span>
+          <div class="card-eyebrow">
+            <span class="heading-eyebrow lbl">Opening Outlook</span>
+            <span class="fdot" id="d3"></span>
             <span class="body-small timing" id="t3"></span>
           </div>
-          <div class="sentiment-block">
-            <span class="heading-base" id="s3"></span>
-          </div>
-          <div class="gauge-wrap">
-            <div class="gauge-track" id="gauge3">
-              <div class="gauge-seg"></div>
-              <div class="gauge-seg"></div>
-              <div class="gauge-seg"></div>
-              <div class="gauge-seg"></div>
-              <div class="gauge-seg"></div>
+          <div class="hero-row">
+            <div class="hero-icon" id="icon3">
+              <span style="font-size:22px;line-height:1;" id="arrow3">↑</span>
             </div>
-            <div class="gauge-row-labels">
-              <span class="body-xsmall" style="color:var(--contentNegative)">Gap-Down</span>
-              <span class="body-xsmall" style="color:var(--contentTertiary)">Flat</span>
-              <span class="body-xsmall" style="color:var(--contentPositive)">Gap-Up</span>
+            <div class="hero-body">
+              <span class="heading-large" id="s3"></span>
+              <div class="delta-sub">
+                <span class="heading-small" id="p3pts"></span>
+                <span class="body-small" id="p3pct" style="color:var(--contentSecondary)"></span>
+                <span class="caret" style="margin-left:0">›</span>
+              </div>
             </div>
           </div>
-          <div class="div-line"></div>
-          <div class="prices-row">
+          <div class="price-row">
             <div class="pg">
-              <span class="heading-eyebrow" style="color:var(--contentSecondary)">GIFT Nifty</span>
-              <span class="heading-small" style="color:var(--contentPrimary)" id="g3"></span>
+              <span class="heading-eyebrow lbl">GIFT Nifty</span>
+              <span class="heading-xsmall val" id="g3"></span>
             </div>
             <div class="pg r">
-              <span class="heading-eyebrow" style="color:var(--contentSecondary)">Nifty 50</span>
-              <span class="heading-small" style="color:var(--contentPrimary)" id="n3"></span>
+              <span class="heading-eyebrow lbl">Nifty 50</span>
+              <span class="heading-xsmall val" id="n3"></span>
             </div>
-          </div>
-          <div class="card-footer">
-            <span class="body-small" style="color:var(--contentSecondary)">
-              <span id="dirl3"></span>: <span class="body-small-heavy" id="p3"></span>
-            </span>
-            <span class="mds-iconview mds-iconview--small" style="color:var(--contentTertiary)">
-              <i class="gh-standard-arrow-right-01"></i>
-            </span>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- ── V4: Split ── -->
+    <!-- ── V4: Number-first (delta as hero) ── -->
     <div class="iter">
       <div class="iter-label">
         <div class="iter-num heading-eyebrow">4</div>
-        <span class="iter-name heading-eyebrow">Split — sentiment + premium on same row</span>
+        <span class="iter-name heading-eyebrow">Number-First — delta at display-base</span>
       </div>
-      <div class="iter-desc body-small">Signal label left, pts + % right-aligned. One scan, two answers.</div>
+      <div class="iter-desc body-small">Inverted hierarchy: the exact premium/discount in points leads at display-base. Sentiment demoted to a small pill chip.</div>
       <div class="phone">
         <div class="card v4">
-          <div class="card-header">
-            <span class="heading-eyebrow">Opening Outlook</span>
-            <span class="freshness-dot" id="d4"></span>
+          <div class="card-eyebrow">
+            <span class="heading-eyebrow lbl">Opening Outlook</span>
+            <span class="fdot" id="d4"></span>
             <span class="body-small timing" id="t4"></span>
           </div>
-          <div class="split">
-            <span class="heading-large" id="s4"></span>
-            <div class="split-right">
-              <span class="heading-small" id="p4pts"></span>
-              <span class="body-small-heavy" id="p4pct"></span>
+          <div class="number-hero">
+            <div class="chip" id="chip4">
+              <span class="chip-dot" id="chipdot4"></span>
+              <span class="body-small-heavy" id="s4"></span>
             </div>
+            <div class="number-row">
+              <span class="display-base" id="p4pts"></span>
+              <span class="heading-base" id="p4pct"></span>
+              <span class="caret" style="margin-left:0">›</span>
+            </div>
+            <span class="body-small" id="p4dir" style="color:var(--contentSecondary);margin-top:2px;display:block;"></span>
           </div>
-          <div class="prices-row">
+          <div class="price-row">
             <div class="pg">
-              <span class="heading-eyebrow" style="color:var(--contentSecondary)">GIFT Nifty</span>
-              <span class="heading-small" style="color:var(--contentPrimary)" id="g4"></span>
+              <span class="heading-eyebrow lbl">GIFT Nifty</span>
+              <span class="heading-xsmall val" id="g4"></span>
             </div>
             <div class="pg r">
-              <span class="heading-eyebrow" style="color:var(--contentSecondary)">Nifty 50</span>
-              <span class="heading-small" style="color:var(--contentPrimary)" id="n4"></span>
+              <span class="heading-eyebrow lbl">Nifty 50</span>
+              <span class="heading-xsmall val" id="n4"></span>
             </div>
-          </div>
-          <div class="cta">
-            <span class="body-small" style="color:var(--contentSecondary)">Full gap breakdown</span>
-            <span class="mds-iconview mds-iconview--small" style="color:var(--contentTertiary)">
-              <i class="gh-standard-arrow-right-01"></i>
-            </span>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- ── V5: Chip + Large ── -->
+    <!-- ── V5: Two-column split ── -->
     <div class="iter">
       <div class="iter-label">
         <div class="iter-num heading-eyebrow">5</div>
-        <span class="iter-name heading-eyebrow">Chip + Large — number as hero</span>
+        <span class="iter-name heading-eyebrow">Split — sentiment left, delta right</span>
       </div>
-      <div class="iter-desc body-small">Inverted hierarchy: premium value at display-base. Sentiment is a small pill chip.</div>
+      <div class="iter-desc body-small">Left column owns sentiment at heading-large. Right column owns pts + % right-aligned. One scan answers both questions.</div>
       <div class="phone">
         <div class="card v5">
-          <div class="card-header">
-            <span class="heading-eyebrow">Opening Outlook</span>
-            <span class="freshness-dot" id="d5"></span>
+          <div class="card-eyebrow">
+            <span class="heading-eyebrow lbl">Opening Outlook</span>
+            <span class="fdot" id="d5"></span>
             <span class="body-small timing" id="t5"></span>
           </div>
-          <div class="chip-wrap">
-            <div class="chip" id="chip5">
-              <span class="chip-dot" id="chipdot5"></span>
-              <span class="body-small-heavy" id="s5"></span>
+          <div class="split-body">
+            <div class="split-left">
+              <span class="heading-large" id="s5"></span>
+              <span class="body-small" id="p5dir" style="color:var(--contentSecondary)"></span>
+            </div>
+            <div class="split-right">
+              <div class="caret-row">
+                <span class="heading-large" id="p5pts"></span>
+                <span class="caret">›</span>
+              </div>
+              <span class="body-base-heavy" id="p5pct"></span>
             </div>
           </div>
-          <div class="big-num">
-            <div style="display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;">
-              <span class="display-base" id="p5pts"></span>
-              <span class="heading-base" id="p5pct"></span>
-            </div>
-            <span class="body-small" style="color:var(--contentSecondary);margin-top:2px;display:block;" id="dir5"></span>
-          </div>
-          <div class="prices-row">
+          <div class="price-row">
             <div class="pg">
-              <span class="heading-eyebrow" style="color:var(--contentSecondary)">GIFT Nifty</span>
-              <span class="heading-small" style="color:var(--contentPrimary)" id="g5"></span>
+              <span class="heading-eyebrow lbl">GIFT Nifty</span>
+              <span class="heading-xsmall val" id="g5"></span>
             </div>
             <div class="pg r">
-              <span class="heading-eyebrow" style="color:var(--contentSecondary)">Nifty 50</span>
-              <span class="heading-small" style="color:var(--contentPrimary)" id="n5"></span>
+              <span class="heading-eyebrow lbl">Nifty 50</span>
+              <span class="heading-xsmall val" id="n5"></span>
             </div>
-          </div>
-          <div class="card-footer">
-            <span class="body-small" style="color:var(--contentSecondary)">See breakdown</span>
-            <span class="mds-iconview mds-iconview--small" style="color:var(--contentTertiary)">
-              <i class="gh-standard-arrow-right-01"></i>
-            </span>
           </div>
         </div>
       </div>
@@ -560,149 +514,75 @@ body {
 </div><!-- /layout -->
 
 <script>
-/* Signal data — colors use resolved MD v0.19 dark hex via CSS variables */
 const SIGNALS = {
-  sgu: {
-    label:'Strong Gap-Up', color:'var(--contentPositive)', raw:'#04B488',
-    pts:'+1,000', pct:'+4.30%', full:'+1,000 (+4.30%)',
-    dir:'premium', dirLabel:'premium over Nifty 50',
-    gift:'24,090.24', nifty:'23,090.24', gauge:5,
-    arrow:'gh-standard-arrow-up-01',
-    ibg:'var(--backgroundPositiveSubtle)', chip:'pos',
-    cdot:'var(--contentPositive)', ctxt:'var(--contentOnPositiveSubtle)',
-  },
-  mgu: {
-    label:'Mild Gap-Up', color:'var(--contentPositive)', raw:'#04B488',
-    pts:'+280', pct:'+1.20%', full:'+280 (+1.20%)',
-    dir:'premium', dirLabel:'premium over Nifty 50',
-    gift:'23,370.24', nifty:'23,090.24', gauge:4,
-    arrow:'gh-standard-arrow-up-01',
-    ibg:'var(--backgroundPositiveSubtle)', chip:'pos',
-    cdot:'var(--contentPositive)', ctxt:'var(--contentOnPositiveSubtle)',
-  },
-  flat: {
-    label:'Flat Open', color:'var(--contentWarning)', raw:'#E7A71E',
-    pts:'±45', pct:'±0.19%', full:'±45 (±0.19%)',
-    dir:'slight premium', dirLabel:'slight premium over Nifty 50',
-    gift:'23,135.24', nifty:'23,090.24', gauge:3,
-    arrow:'gh-standard-arrow-right-01',
-    ibg:'var(--backgroundWarningSubtle)', chip:'flat',
-    cdot:'var(--contentWarning)', ctxt:'var(--contentOnWarningSubtle)',
-  },
-  mgd: {
-    label:'Mild Gap-Down', color:'var(--contentNegative)', raw:'#FF5E3B',
-    pts:'−280', pct:'−1.20%', full:'−280 (−1.20%)',
-    dir:'discount', dirLabel:'discount to Nifty 50',
-    gift:'22,810.24', nifty:'23,090.24', gauge:2,
-    arrow:'gh-standard-arrow-down-01',
-    ibg:'var(--backgroundNegativeSubtle)', chip:'neg',
-    cdot:'var(--contentNegative)', ctxt:'var(--contentOnNegativeSubtle)',
-  },
-  sgd: {
-    label:'Strong Gap-Down', color:'var(--contentNegative)', raw:'#FF5E3B',
-    pts:'−1,000', pct:'−4.30%', full:'−1,000 (−4.30%)',
-    dir:'discount', dirLabel:'discount to Nifty 50',
-    gift:'22,090.24', nifty:'23,090.24', gauge:1,
-    arrow:'gh-standard-arrow-down-01',
-    ibg:'var(--backgroundNegativeSubtle)', chip:'neg',
-    cdot:'var(--contentNegative)', ctxt:'var(--contentOnNegativeSubtle)',
-  },
+  sgu:  { label:'Strong Gap-Up',   color:'var(--contentOnPositiveSubtle)', colorRaw:'#46D5A7', pts:'+1,000', pct:'+4.30%', dir:'premium over Nifty 50', gift:'24,090.24', nifty:'23,090.24', ibg:'var(--backgroundPositiveSubtle)', chip:'pos', cdot:'var(--contentPositive)',  ctxt:'var(--contentOnPositiveSubtle)', arrow:'↑' },
+  mgu:  { label:'Mild Gap-Up',     color:'var(--contentOnPositiveSubtle)', colorRaw:'#46D5A7', pts:'+280',   pct:'+1.20%', dir:'premium over Nifty 50', gift:'23,370.24', nifty:'23,090.24', ibg:'var(--backgroundPositiveSubtle)', chip:'pos', cdot:'var(--contentPositive)',  ctxt:'var(--contentOnPositiveSubtle)', arrow:'↑' },
+  flat: { label:'Flat Open',       color:'var(--contentOnWarningSubtle)',  colorRaw:'#F5BC56', pts:'±45',    pct:'±0.19%', dir:'slight premium',         gift:'23,135.24', nifty:'23,090.24', ibg:'var(--backgroundWarningSubtle)',  chip:'flat',cdot:'var(--contentWarning)', ctxt:'var(--contentOnWarningSubtle)',  arrow:'→' },
+  mgd:  { label:'Mild Gap-Down',   color:'var(--contentOnNegativeSubtle)', colorRaw:'#FF9479', pts:'−280',   pct:'−1.20%', dir:'discount to Nifty 50',   gift:'22,810.24', nifty:'23,090.24', ibg:'var(--backgroundNegativeSubtle)', chip:'neg', cdot:'var(--contentNegative)', ctxt:'var(--contentOnNegativeSubtle)', arrow:'↓' },
+  sgd:  { label:'Strong Gap-Down', color:'var(--contentOnNegativeSubtle)', colorRaw:'#FF9479', pts:'−1,000', pct:'−4.30%', dir:'discount to Nifty 50',   gift:'22,090.24', nifty:'23,090.24', ibg:'var(--backgroundNegativeSubtle)', chip:'neg', cdot:'var(--contentNegative)', ctxt:'var(--contentOnNegativeSubtle)', arrow:'↓' },
 };
 
-const FRESH = {
-  live:  { cls:'freshness-dot--live' },
-  stale: { cls:'freshness-dot--stale' },
-  off:   { cls:'freshness-dot--off' },
-};
-
-const TIMING = {
-  pre:  'Pre-market · 8:45 AM',
-  mkt:  'Market hours · 11:32 AM',
-  post: 'Post-close · 4:18 PM',
-  wknd: 'Weekend · Indicative for Mon',
-};
-
-/* Gauge — 5 segments; strong signals light 2, outermost at 0.45 opacity */
-const GAUGE_MAP = {
-  1: { lit:[0,1], color:'#FF5E3B' },
-  2: { lit:[1],   color:'#FF5E3B' },
-  3: { lit:[2],   color:'#E7A71E' },
-  4: { lit:[3],   color:'#04B488' },
-  5: { lit:[3,4], color:'#04B488' },
-};
-
-function renderGauge(level) {
-  const cfg = GAUGE_MAP[level];
-  document.querySelectorAll('#gauge3 .gauge-seg').forEach((seg, i) => {
-    const idx = cfg.lit.indexOf(i);
-    if (idx !== -1) {
-      seg.style.background = cfg.color;
-      seg.style.opacity = (cfg.lit.length > 1 && idx === 0) ? '0.45' : '1';
-    } else {
-      seg.style.background = 'var(--borderPrimary)';
-      seg.style.opacity = '1';
-    }
-  });
-}
+const FRESH   = { live:{cls:'fdot--live'}, stale:{cls:'fdot--stale'}, off:{cls:'fdot--off'} };
+const TIMING  = { pre:'Pre-market · 8:45 AM', mkt:'Market hours · 11:32 AM', post:'Post-close · 4:18 PM', wknd:'Weekend · Indicative for Mon' };
 
 let cur = { signal:'sgu', fresh:'live', timing:'pre' };
 
-function setText(id, v)    { const e=document.getElementById(id); if(e) e.textContent=v; }
-function setColor(id, c)   { const e=document.getElementById(id); if(e) e.style.color=c; }
-function setStyleP(id,p,v) { const e=document.getElementById(id); if(e) e.style[p]=v; }
+function setText(id, v)  { const e=document.getElementById(id); if(e) e.textContent=v; }
+function setColor(id, c) { const e=document.getElementById(id); if(e) e.style.color=c; }
+function setStyle(id,p,v){ const e=document.getElementById(id); if(e) e.style[p]=v; }
 
 function render() {
   const s = SIGNALS[cur.signal];
   const f = FRESH[cur.fresh];
   const t = TIMING[cur.timing];
 
-  /* freshness dots */
   [1,2,3,4,5].forEach(i => {
     const el = document.getElementById('d'+i);
-    if (el) el.className = 'freshness-dot ' + f.cls;
+    if (el) el.className = 'fdot ' + f.cls;
   });
-
-  /* timing labels */
   [1,2,3,4,5].forEach(i => setText('t'+i, t));
 
   /* V1 */
-  setText('s1', s.label);    setColor('s1', s.color);
-  setText('g1', s.gift);     setText('n1', s.nifty);
-  setText('dir1', s.dir);
-  setText('p1', s.full);     setColor('p1', s.color);
+  setText('s1', s.label);      setColor('s1', s.color);
+  setText('p1pts', s.pts);     setColor('p1pts', s.color);
+  setText('p1pct', s.pct);     setColor('p1pct', s.color);
+  setText('g1', s.gift);       setText('n1', s.nifty);
 
   /* V2 */
-  setText('s2', s.label);    setColor('s2', s.color);
-  setText('p2sub', s.pts + ' pts · ' + s.pct);
-  setColor('p2sub', s.color);
-  setStyleP('iw2', 'background', s.ibg);
-  const ii2 = document.getElementById('ii2');
-  if (ii2) { ii2.style.color = s.raw; ii2.innerHTML = '<i class="' + s.arrow + '"></i>'; }
-  setText('g2', s.gift);     setText('n2', s.nifty);
+  setText('s2', s.label);      setColor('s2', s.color);
+  setText('p2pts', s.pts);     setColor('p2pts', s.color);
+  setText('p2pct', s.pct);     setColor('p2pct', s.color);
+  setStyle('band2', 'background', s.ibg);
+  setText('g2', s.gift);       setText('n2', s.nifty);
 
   /* V3 */
-  setText('s3', s.label);    setColor('s3', s.color);
-  renderGauge(s.gauge);
-  setText('g3', s.gift);     setText('n3', s.nifty);
-  setText('dirl3', s.dir.charAt(0).toUpperCase() + s.dir.slice(1));
-  setText('p3', s.full);     setColor('p3', s.color);
+  setText('s3', s.label);      setColor('s3', s.color);
+  setText('p3pts', s.pts);     setColor('p3pts', s.color);
+  setText('p3pct', s.pct);     setColor('p3pct', s.color);
+  setStyle('icon3', 'background', s.ibg);
+  setText('arrow3', s.arrow);  setColor('arrow3', s.colorRaw);
+  setText('g3', s.gift);       setText('n3', s.nifty);
 
   /* V4 */
-  setText('s4', s.label);    setColor('s4', s.color);
-  setText('p4pts', s.pts);   setColor('p4pts', s.color);
-  setText('p4pct', s.pct);   setColor('p4pct', s.color);
-  setText('g4', s.gift);     setText('n4', s.nifty);
+  const chip = document.getElementById('chip4');
+  if (chip) {
+    chip.style.background = s.ibg;
+    chip.style.borderColor = s.cdot.replace('var(--content', 'var(--border').replace('Subtle)','').replace('var(--border','var(--content');
+    chip.style.borderColor = s.cdot;
+  }
+  setColor('chipdot4', s.cdot);   setStyle('chipdot4', 'background', s.colorRaw);
+  setText('s4', s.label);         setColor('s4', s.ctxt);
+  setText('p4pts', s.pts);        setColor('p4pts', s.color);
+  setText('p4pct', s.pct);        setColor('p4pct', s.color);
+  setText('p4dir', s.dir);
+  setText('g4', s.gift);          setText('n4', s.nifty);
 
   /* V5 */
-  const chip = document.getElementById('chip5');
-  if (chip) chip.className = 'chip ' + s.chip;
-  const cdot = document.getElementById('chipdot5');
-  if (cdot) cdot.style.background = s.cdot;
-  setText('s5', s.label);    setColor('s5', s.ctxt);
-  setText('p5pts', s.pts);   setColor('p5pts', s.color);
-  setText('p5pct', '('+s.pct+')'); setColor('p5pct', s.color);
-  setText('dir5', s.dirLabel);
-  setText('g5', s.gift);     setText('n5', s.nifty);
+  setText('s5', s.label);         setColor('s5', s.color);
+  setText('p5dir', s.dir);
+  setText('p5pts', s.pts);        setColor('p5pts', s.color);
+  setText('p5pct', s.pct);        setColor('p5pct', s.color);
+  setText('g5', s.gift);          setText('n5', s.nifty);
 }
 
 function pick(group, btn) {
